@@ -1,8 +1,8 @@
-[submodule "source/godot-cpp"]
-	path = source/godot-cpp
+[submodule "godot-cpp"]
+	path = godot-cpp
 	url = https://github.com/godotengine/godot-cpp
 	branch = 4.1
-[submodule "source/CDT"]
-	path = source/CDT
+[submodule "CDT"]
+	path = CDT
 	branch = master
 	url = https://github.com/artem-ogre/CDT
