@@ -9,14 +9,14 @@ sources = Glob("src/*.cpp")
 
 if env["platform"] == "macos":
     library = env.SharedLibrary(
-        "../demo/addons/godot-cdt/bin/libcdt.{}.{}.framework/libcdt.{}.{}".format(
+        "demo/addons/godot-cdt/bin/libcdt.{}.{}.framework/libcdt.{}.{}".format(
             env["platform"], env["target"], env["platform"], env["target"]
         ),
         source=sources,
     )
 else:
     library = env.SharedLibrary(
-        "../demo/addons/godot-cdt/bin/libcdt{}{}".format(env["suffix"], env["SHLIBSUFFIX"]),
+        "demo/addons/godot-cdt/bin/libcdt{}{}".format(env["suffix"], env["SHLIBSUFFIX"]),
         source=sources,
     )
 

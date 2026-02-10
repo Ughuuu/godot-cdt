@@ -18,3 +18,4 @@ mono_crash.*.json
 .sconsign.dblite
 *.os
 .gitignore
+demo/addons/godot-cdt/bin/*
