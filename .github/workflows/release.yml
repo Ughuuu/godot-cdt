@@ -12,17 +12,10 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
-          pattern: godot-sandbox-*
+          pattern: godot-cdt-*
           merge-multiple: true
-          path: godot-sandbox
-          name: godot-sandbox
-      - name: Download artifacts JIT
-        uses: actions/download-artifact@v4
-        with:
-          pattern: godot-jit-*
-          merge-multiple: true
-          path: sandbox
-          name: godot-jit
+          path: godot-cdt
+          name: godot-cdt
       - name: Delete draft release(s)
         uses: hugo19941994/delete-draft-releases@v1.0.0
         env:
@@ -31,19 +24,13 @@ jobs:
         shell: sh
         run: |
           ls
-          mkdir -p godot-jit
-          mv sandbox/libgodot_riscv.* godot-jit/
-          zip -r "godot-sandbox.zip" godot-sandbox
-          zip -r "sandbox.zip" sandbox
-          zip -r "godot-sandbox-jit.zip" godot-jit
+          zip -r "godot-cdt.zip" godot-cdt
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
           name: Godot Sandbox Nightly
           files: |
-            godot-sandbox.zip
-            godot-sandbox-jit.zip
-            sandbox.zip
+            godot-cdt.zip
           tag_name: nightly
           generate_release_notes: true
           draft: true

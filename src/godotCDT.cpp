@@ -47,7 +47,7 @@ void ConstrainedTriangulation::init(bool optomizeInsertOrder, bool resolveConstr
 
     order = (optomizeInsertOrder) ? CDT::VertexInsertionOrder::Auto : CDT::VertexInsertionOrder::AsProvided;
 
-    resolve = (resolveConstrainedEdges) ? CDT::IntersectingConstraintEdges::Resolve : CDT::IntersectingConstraintEdges::Ignore;
+    resolve = (resolveConstrainedEdges) ? CDT::IntersectingConstraintEdges::TryResolve : CDT::IntersectingConstraintEdges::DontCheck;
 
     triangulation = Triangulation(order, resolve, minDistToConstraintEdge);
 }

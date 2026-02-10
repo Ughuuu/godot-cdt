@@ -14,7 +14,7 @@ class ConstrainedTriangulation  : public Resource {
     GDCLASS(ConstrainedTriangulation , Resource)
 
 private:
-    Triangulation triangulation = Triangulation(CDT::VertexInsertionOrder::Auto, CDT::IntersectingConstraintEdges::Resolve, 0.1);
+    Triangulation triangulation = Triangulation(CDT::VertexInsertionOrder::Auto, CDT::IntersectingConstraintEdges::TryResolve, 0.1);
     int vert_count = 0;
     CDT::VerticesTriangles vertTris; // triangles of each vertex, must be calculated manually with generate_vertex_triangles
 
